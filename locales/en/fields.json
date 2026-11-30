@@ -808,6 +808,6 @@
   },
   "section_forty_six": {
     "label" : "Is the person subject to Section 46 of PACE?",
-    "hint": "Section 46 applies to people who are charged with an offence, detained by police or a local authority and must be brought before a court within 24 hours"
+    "hint": "Section 46 applies when a person has been charged with an offence and refused bail. These cases are time-critical because the person must be taken to the relevant Magistrates’ Court as soon as possible and no later than the next available court sitting"
   }
 }
