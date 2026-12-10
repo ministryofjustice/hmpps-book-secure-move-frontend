@@ -80,7 +80,6 @@ jobs:
           AUTH_PROVIDER_KEY: ${{ secrets.AUTH_PROVIDER_KEY }}
           AUTH_PROVIDER_SECRET: ${{ secrets.AUTH_PROVIDER_SECRET }}
           SERVER_HOST: localhost:3000
-          NOMIS_ELITE2_API_URL: https://prison-api-dev.prison.service.justice.gov.uk
           FEEDBACK_URL: http://google.com
           PERSON_ESCORT_RECORD_FEEDBACK_URL: http://google.com
           E2E_POLICE_USERNAME: ${{ secrets.E2E_POLICE_USERNAME }}
