@@ -95,14 +95,18 @@ app.get('/users/me/groups', (req, res) => {
   res.json(groupCodes)
 })
 
-app.get('/api/users/me/caseLoads', (req, res) => {
+app.get('/users/me/caseloads', (req, res) => {
   const { user_name: username } = getUserFromToken(req)
   const { locations = [] } = getUserFromUsername(username)
-  const caseLoadIds = locations.map(location => {
-    return { caseLoadId: location }
-  })
+  const caseloads = locations.map(id => ({ id, name: id }))
 
-  res.json(caseLoadIds)
+  res.json({
+    username,
+    active: true,
+    accountType: 'GENERAL',
+    activeCaseload: caseloads[0] || null,
+    caseloads,
+  })
 })
 
 app.use('*', (req, res, next) => {
