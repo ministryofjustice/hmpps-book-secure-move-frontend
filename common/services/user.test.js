@@ -10,10 +10,8 @@ const configStub = {
     hmpps: {
       user_url: username => `http://test.com/user/${username}`,
       groups_url: 'http://test.com/',
+      caseloads_url: 'http://test.com/users/me/caseloads',
     },
-  },
-  NOMIS_ELITE2_API: {
-    user_caseloads_url: 'http://test.com/',
   },
 }
 
@@ -54,15 +52,16 @@ const authGroups = [
   },
 ]
 
-const mockUserCaseloads = [
-  {
-    currentlyActive: false,
-    caseLoadId: 'TEST',
-    description: 'Test',
-    type: 'INST',
-    caseloadFunction: 'GENERAL',
-  },
-]
+const mockUserCaseloads = {
+  username: 'test',
+  active: true,
+  accountType: 'GENERAL',
+  activeCaseload: { id: 'TEST', name: 'Test' },
+  caseloads: [
+    { id: 'TEST', name: 'Test' },
+    { id: 'MDI', name: 'Moorland' },
+  ],
+}
 
 const axiosInstanceStub = sinon.spy(axios.create())
 const axiosStub = { create: () => axiosInstanceStub }
@@ -292,19 +291,55 @@ describe('User service', function () {
 
           token = encodeToken(tokenData)
 
-          nock(configStub.NOMIS_ELITE2_API.user_caseloads_url)
-            .get('/')
+          referenceDataStub.getLocationsByNomisAgencyId.resetHistory()
+          nock('http://test.com')
+            .get('/users/me/caseloads')
+            .matchHeader('authorization', `Bearer ${token}`)
             .reply(200, JSON.stringify(mockUserCaseloads))
 
           result = await getLocations({}, token, null, [])
         })
 
-        it('requests the user’s caseloads from the NOMIS Elite 2 API', function () {
+        it('requests the user’s caseloads from the Manage Users API', function () {
           expect(nock.isDone()).to.be.true
+        })
+
+        it('looks up locations using all caseload IDs', function () {
+          expect(
+            referenceDataStub.getLocationsByNomisAgencyId
+          ).to.be.calledOnceWithExactly(['TEST', 'MDI'])
         })
 
         it('returns an Array of location objects', function () {
           expect(result).to.deep.equal([{ id: 'test' }])
+        })
+      })
+
+      context('User authenticated from NOMIS with no caseloads', function () {
+        it('looks up an empty list of caseload IDs', async function () {
+          const nomisToken = encodeToken({ auth_source: 'nomis' })
+          referenceDataStub.getLocationsByNomisAgencyId.resetHistory()
+          nock('http://test.com')
+            .get('/users/me/caseloads')
+            .reply(200, { ...mockUserCaseloads, activeCaseload: null, caseloads: [] })
+
+          await getLocations({}, nomisToken, null, [])
+
+          expect(
+            referenceDataStub.getLocationsByNomisAgencyId
+          ).to.be.calledOnceWithExactly([])
+        })
+      })
+
+      context('when the NOMIS caseload request fails', function () {
+        it('propagates the error without looking up locations', async function () {
+          const nomisToken = encodeToken({ auth_source: 'nomis' })
+          referenceDataStub.getLocationsByNomisAgencyId.resetHistory()
+          nock('http://test.com').get('/users/me/caseloads').reply(403)
+
+          await expect(getLocations({}, nomisToken, null, [])).to.be.rejected
+          expect(referenceDataStub.getLocationsByNomisAgencyId).not.to.have.been
+            .called
         })
       })
 

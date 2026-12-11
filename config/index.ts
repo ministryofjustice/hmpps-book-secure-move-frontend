@@ -195,6 +195,7 @@ export const AUTH_PROVIDERS = {
       `/auth/logout?client_id=${AUTH_KEY}&redirect_uri=${BASE_URL}`
     ),
     groups_url: _manageUsersApiUrl(`/users/me/groups`),
+    caseloads_url: _manageUsersApiUrl(`/users/me/caseloads`),
     user_url: (username: string) => _manageUsersApiUrl(`/users/${username}`),
     key: AUTH_KEY,
     secret: process.env.AUTH_PROVIDER_SECRET,
