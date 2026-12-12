@@ -77,6 +77,11 @@ spec:
               secretKeyRef:
                 name: hmpps-book-secure-move-frontend-secrets-staging
                 key: auth_provider_secret_key
+          - name: AUDIT_SQS_QUEUE_URL
+            valueFrom:
+              secretKeyRef:
+                name: sqs-hmpps-audit-secret
+                key: sqs_queue_url
           - name: CONTENTFUL_SPACE_ID
             valueFrom:
               secretKeyRef:
