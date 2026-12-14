@@ -5,7 +5,7 @@ import { join } from 'path'
 import { faker } from '@faker-js/faker'
 import * as Sentry from '@sentry/node'
 import { format } from 'date-fns'
-import glob from 'glob'
+import { globSync } from 'glob'
 import { isArray, isNil } from 'lodash'
 import { ClientFunction, RequestLogger, Selector, t } from 'testcafe'
 
@@ -618,7 +618,7 @@ export function getCsvDownloadFilePaths() {
     homedir(),
     'Downloads'
   )}/Moves on*(Downloaded ${dateStamp}*.csv*`
-  return glob.sync(globPattern)
+  return globSync(globPattern)
 }
 
 /**
