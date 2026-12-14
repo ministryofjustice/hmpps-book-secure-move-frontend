@@ -618,7 +618,8 @@ export function getCsvDownloadFilePaths() {
     homedir(),
     'Downloads'
   )}/Moves on*(Downloaded ${dateStamp}*.csv*`
-  return globSync(globPattern)
+  // noext: the "*(" in the filename would otherwise be parsed as an extglob
+  return globSync(globPattern, { noext: true })
 }
 
 /**
