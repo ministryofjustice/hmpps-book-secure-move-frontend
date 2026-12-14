@@ -89,9 +89,10 @@ jobs:
         if: ${{ !cancelled() && github.event.repository.visibility == 'public' }}
         uses: dorny/test-reporter@a43b3a5f7366b97d083190328d2c652e1a8b6aa2 # v3
         with:
-          artifact: ${{ inputs.test_results_artifact_name }}
           name: Test Report
-          path: ${{ inputs.test_results_path }}
+          # Read the results from disk rather than re-downloading the artifact
+          # uploaded above: that download intermittently 404s and fails the job
+          path: ${{ inputs.artifacts_path }}/${{ inputs.test_results_path }}
           reporter: java-junit
           fail-on-empty: false
           fail-on-error: false
