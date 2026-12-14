@@ -54,6 +54,17 @@ describe('Move', function () {
     })
   })
 
+  context('when the move is cancelled', function () {
+    it('should not be marked as a lodging', function () {
+      const move = MoveFactory.build({
+        status: 'cancelled',
+        important_events: [mlsEvent],
+        lodgings: [LodgingFactory.build({ status: 'proposed' })],
+      })
+      expect(hasLodge(move)).to.equal(false)
+    })
+  })
+
   context('when only some of the move Lodgings are cancelled', function () {
     it('should be marked as a lodging', function () {
       const move = MoveFactory.build({
