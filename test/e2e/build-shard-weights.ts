@@ -1,7 +1,7 @@
 /* eslint-disable no-process-env */
 import fs from 'fs'
 
-import glob from 'glob'
+import { globSync } from 'glob'
 
 /**
  * Merges this run's observed per-file TestCafe durations (from the xunit
@@ -32,7 +32,7 @@ const weights: Record<string, number> = fs.existsSync(existingWeightsPath)
 const observed: Record<string, number> = {}
 const testcaseRe = /<testcase[^>]*\bfile="([^"]*)"[^>]*\btime="([0-9.]+)"/g
 
-glob.sync(`${xunitDir}/**/*.xml`).forEach(xmlFile => {
+globSync(`${xunitDir}/**/*.xml`).forEach(xmlFile => {
   const xml = fs.readFileSync(xmlFile, 'utf8')
   let match: RegExpExecArray | null
 

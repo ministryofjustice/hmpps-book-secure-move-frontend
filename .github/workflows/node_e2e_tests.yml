@@ -136,9 +136,10 @@ jobs:
         if: ${{ !cancelled() && github.event.repository.visibility == 'public' }}
         uses: dorny/test-reporter@a43b3a5f7366b97d083190328d2c652e1a8b6aa2 # v3
         with:
-          artifact: e2e_test_results-${{ matrix.container }}
           name: Test Report (shard ${{ matrix.container }})
-          path: result*.xml
+          # Read the results from disk rather than re-downloading the artifact
+          # uploaded above: that download intermittently 404s and fails the job
+          path: reports/testcafe/result*.xml
           reporter: java-junit
           fail-on-empty: false
           fail-on-error: false

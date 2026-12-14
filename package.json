@@ -162,7 +162,7 @@
     "@opentelemetry/api": "1.9.1",
     "@opentelemetry/api-logs": "0.211.0",
     "@opentelemetry/instrumentation": "0.211.0",
-    "@opentelemetry/instrumentation-http": "0.221.0",
+    "@opentelemetry/instrumentation-http": "0.222.0",
     "@opentelemetry/instrumentation-redis": "0.69.0",
     "@opentelemetry/instrumentation-winston": "0.65.0",
     "@opentelemetry/resources": "2.11.0",
@@ -288,7 +288,7 @@
     "eslint-plugin-import": "2.32.0",
     "finepack": "^2.12.20",
     "git-authors-cli": "1.0.54",
-    "glob": "8.1.0",
+    "glob": "15.0.3",
     "husky": "8.0.3",
     "image-minimizer-webpack-plugin": "5.0.0",
     "lint-staged": "17.3.0",
@@ -309,11 +309,10 @@
     "sharp": "0.35.5",
     "sinon": "22.1.0",
     "sinon-chai": "4.0.1",
-    "standard": "17.1.2",
     "standard-version": "9.5.0",
     "svgo": "4.1.0",
     "terser-webpack-plugin": "5.6.1",
-    "testcafe": "3.7.6",
+    "testcafe": "3.7.9",
     "testcafe-browser-provider-browserstack": "^1.15.3",
     "testcafe-reporter-xunit": "2.2.3",
     "timezone-mock": "1.4.3",
@@ -401,16 +400,33 @@
     "brace-expansion": "1.1.20 || 2.1.6 || 3.0.8 || >=5.0.11",
     "nanoid": "3.3.17 || >=5.1.6",
     "qs": "6.16.1",
-    "fast-uri": "4.2.2",
+    "fast-uri": "4.2.4",
     "fast-xml-parser": "^5.3.5",
     "find-versions": "6.0.0",
     "js-yaml": "5.5.0",
     "meow": "14.1.0",
-    "serialize-javascript": "7.0.5",
+    "serialize-javascript": "7.1.5",
     "sharp": "$sharp",
     "tmp": "0.2.7",
     "underscore": "^1.13.6",
     "uuid": "14.0.1",
-    "handlebars": "4.7.10"
+    "handlebars": "4.7.10",
+    "tar": "8.1.8",
+    "css-what": "8.1.0",
+    "mocha": {
+      "diff": "8.0.3",
+      "glob": "15.0.3",
+      "minimatch": "11.0.13"
+    },
+    "nodemon": {
+      "minimatch": "11.0.13"
+    },
+    "nyc": {
+      "glob": "15.0.3",
+      "minimatch": "11.0.13"
+    },
+    "@npmcli/package-json": {
+      "glob": "15.0.3"
+    }
   }
 }

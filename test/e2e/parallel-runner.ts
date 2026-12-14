@@ -3,7 +3,7 @@
 import fs from 'fs'
 
 import concurrently, { Command } from 'concurrently'
-import glob from 'glob'
+import { globSync } from 'glob'
 import yargs from 'yargs'
 import { hideBin } from 'yargs/helpers';
 
@@ -246,7 +246,7 @@ const getWeight = (test: string) => shardWeights[test] ?? defaultWeight
  * remaining file into whichever bucket currently has the least work. This is
  * deterministic for a given `items` + weights, which matters here because
  * each shard runs this script independently (on its own checked-out CI VM,
- * via its own glob.sync()) and they must all agree on the same partition
+ * via its own globSync()) and they must all agree on the same partition
  * without coordinating with each other.
  */
 const bucketByWeight = (items: string[], bucketCount: number): string[][] => {
@@ -265,7 +265,7 @@ const bucketByWeight = (items: string[], bucketCount: number): string[][] => {
   return buckets
 }
 
-const allTests = glob.sync('test/e2e/**/*.test.js')
+const allTests = globSync('test/e2e/**/*.test.js')
 if (allTests.length === 0) {
   process.stderr.write(
     'No compiled e2e test files found matching test/e2e/**/*.test.js - have you run `npm run compile`?\n'
@@ -274,7 +274,7 @@ if (allTests.length === 0) {
 }
 
 let tests: string[] = args.test
-  ? (args.test as string[]).flatMap((pattern: string) => glob.sync(pattern))
+  ? (args.test as string[]).flatMap((pattern: string) => globSync(pattern))
   : allTests
 
 const envSkip = ((E2E_SKIP as string) || '').split(',')
