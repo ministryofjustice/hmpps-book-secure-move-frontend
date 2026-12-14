@@ -322,8 +322,6 @@ const testcafeRuns = testBuckets.map((test, index) => {
     3999 + index
   } MANAGE_USERS_API_URL=http://localhost:${
     3999 + index
-  } NOMIS_ELITE2_API_URL=http://localhost:${
-    3999 + index
   } node_modules/.bin/testcafe ${agent} ${test.join(
     ' '
   )} ${color} --retry-test-pages -q attemptLimit=3,successThreshold=1 -e ${reporter} ${screenshots} ${video} ${stopOnFirstFail} ${debugOnFail} ${testcafeArgs}`
@@ -365,8 +363,6 @@ const runTests = async () => {
         3999 + i
       } SERVER_HOST=localhost:${3000 + i} E2E_BASE_URL=http://localhost:${
         3000 + i
-      } NOMIS_ELITE2_API_URL=http://localhost:${
-        3999 + i
       } FEATURE_FLAG_ADD_LODGE_BUTTON=true FEATURE_FLAG_EXTRADITION_MOVES=true FEATURE_FLAG_SECTION_46=true FEATURE_FLAG_EDITABILITY=true FEATURE_FLAG_IMAGES=true FEATURE_FLAG_PRISON_COURT_HEARINGS=true FEATURE_FLAG_PRISON_COURT_TIMETABLE=true FEATURE_FLAG_PERSON_ESCORT_RECORD=true FEATURE_FLAG_MOVE_PREVIEW=true FEATURE_FLAG_WHATS_NEW_BANNER=true FEATURE_FLAG_DATE_OF_ARREST=true FEATURE_FLAG_FUZZY_PNC_SEARCH=true node start.js`
   )
   const authCommandStrings = testBuckets.map(

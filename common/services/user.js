@@ -12,7 +12,7 @@ rax.attach(axiosInstance)
 
 const fullNameCache = {}
 
-const { AUTH_PROVIDERS, NOMIS_ELITE2_API } = require('../../config')
+const { AUTH_PROVIDERS } = require('../../config')
 const { decodeAccessToken } = require('../lib/access-token')
 
 const ReferenceDataService = require('./reference-data')
@@ -117,11 +117,11 @@ async function getAuthLocations(token) {
 
 function getNomisLocations(token) {
   return axiosInstance
-    .get(NOMIS_ELITE2_API.user_caseloads_url, {
+    .get(AUTH_PROVIDERS.hmpps.caseloads_url, {
       headers: getAuthHeader(token),
     })
     .then(response => response.data)
-    .then(data => data.map(caseload => caseload.caseLoadId))
+    .then(data => data.caseloads.map(caseload => caseload.id))
     .then(agencies =>
       referenceDataService.getLocationsByNomisAgencyId(agencies)
     )

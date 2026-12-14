@@ -31,9 +31,6 @@ export const OFF_NETWORK_ALLOWLIST_ACTIONS = (process.env.OFF_NETWORK_ALLOWLIST_
 export const DISALLOWED_DEVICES = (process.env.DISALLOWED_DEVICES || '').split(',')
 export const DISALLOWED_DEVICES_ACTIONS = (process.env.DISALLOWED_DEVICES_ACTIONS || '').split(',')
 const AUTH_KEY = process.env.AUTH_PROVIDER_KEY
-const NOMIS_ELITE2_API_BASE_URL = process.env.NOMIS_ELITE2_API_URL
-const NOMIS_ELITE2_API_HEALTHCHECK_PATH =
-  process.env.NOMIS_ELITE2_API_HEALTHCHECK_PATH || '/health/ping'
 export const SESSION = {
   NAME: process.env.SESSION_NAME || 'book-secure-move.sid',
   SECRET: process.env.SESSION_SECRET,
@@ -198,16 +195,13 @@ export const AUTH_PROVIDERS = {
       `/auth/logout?client_id=${AUTH_KEY}&redirect_uri=${BASE_URL}`
     ),
     groups_url: _manageUsersApiUrl(`/users/me/groups`),
+    caseloads_url: _manageUsersApiUrl(`/users/me/caseloads`),
     user_url: (username: string) => _manageUsersApiUrl(`/users/${username}`),
     key: AUTH_KEY,
     secret: process.env.AUTH_PROVIDER_SECRET,
   },
 }
 export const DEFAULT_AUTH_PROVIDER = 'hmpps'
-export const NOMIS_ELITE2_API = {
-  user_caseloads_url: `${NOMIS_ELITE2_API_BASE_URL}/api/users/me/caseLoads`,
-  healthcheck_url: `${NOMIS_ELITE2_API_BASE_URL}${NOMIS_ELITE2_API_HEALTHCHECK_PATH}`,
-}
 export const CONTENTFUL_SPACE_ID =
   process.env.CONTENTFUL_SPACE_ID || (IS_PRODUCTION ? null : 'space')
 export const CONTENTFUL_ACCESS_TOKEN =
