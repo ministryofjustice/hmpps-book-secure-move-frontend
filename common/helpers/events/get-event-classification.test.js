@@ -93,6 +93,20 @@ describe('Helpers', function () {
         })
       })
 
+      context('when event has vehicle broke down event type', function () {
+        beforeEach(function () {
+          classification = getEventClassification({
+            ...mockEvent,
+            event_type: 'PersonMoveVehicleBrokeDown',
+            classification: 'default',
+          })
+        })
+
+        it('should return default classification', function () {
+          expect(classification).to.deep.equal('default')
+        })
+      })
+
       context('when event_type is PersonMoveDeathInCustody', function () {
         beforeEach(function () {
           classification = getEventClassification(

@@ -40,6 +40,7 @@ module.exports = async function (token, move = {}) {
     .filter(
       ({ event_type: eventType, classification }) =>
         eventType === 'PerPropertyChange' ||
+        eventType === 'PersonMoveVehicleBrokeDown' ||
         ['incident', 'medical', 'suicide_and_self_harm'].includes(
           classification
         )

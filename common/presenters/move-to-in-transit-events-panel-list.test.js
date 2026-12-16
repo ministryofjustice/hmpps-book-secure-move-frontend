@@ -83,5 +83,41 @@ describe('Presenters', function () {
         })
       })
     })
+
+    context('when there are property change or vehicle broke down events', function () {
+      beforeEach(async function () {
+        panelList = await moveToInTransitEventsPanelList('token', {
+          id: 'abc',
+          timeline_events: [
+            {
+              event_type: 'PerPropertyChange',
+              classification: 'default',
+              supplier: 'ABC',
+            },
+            {
+              event_type: 'PersonMoveVehicleBrokeDown',
+              classification: 'default',
+              supplier: 'ABC',
+            },
+            {
+              event_type: 'MoveApprove',
+              classification: 'default',
+              supplier: 'ABC',
+            },
+          ],
+        })
+      })
+
+      it('should include them but not other default events', function () {
+        expect(panelList).to.deep.equal({
+          context: 'framework',
+          count: 2,
+          isCompleted: true,
+          key: 'in-transit-events',
+          name: 'In transit information',
+          panels: ['panel', 'panel'],
+        })
+      })
+    })
   })
 })
