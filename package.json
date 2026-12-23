@@ -176,7 +176,7 @@
     "@sentry/node": "10.75.0",
     "accessible-autocomplete": "2.0.4",
     "agentkeepalive": "4.6.0",
-    "axios": "1.20.0",
+    "axios": "1.23.0",
     "axios-debug-log": "1.0.0",
     "chrono-node": "2.10.1",
     "compression": "1.8.2",
