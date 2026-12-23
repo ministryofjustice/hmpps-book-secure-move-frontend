@@ -6,7 +6,6 @@ function loadRedisDependency({ REDIS = {}, redisStore = () => {} } = {}) {
       AUTH_PROVIDERS: {},
       DEFAULT_AUTH_PROVIDER: 'default',
       API: {},
-      NOMIS_ELITE2_API: {},
       REDIS,
     },
     '../../config/redis-store': redisStore,

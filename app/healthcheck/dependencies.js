@@ -4,7 +4,6 @@ const {
   AUTH_PROVIDERS,
   DEFAULT_AUTH_PROVIDER,
   API,
-  NOMIS_ELITE2_API,
   REDIS,
 } = require('../../config')
 
@@ -38,12 +37,6 @@ module.exports = [
       return _checkApiDependency(
         AUTH_PROVIDERS[DEFAULT_AUTH_PROVIDER].healthcheck_url
       )
-    },
-  },
-  {
-    name: 'HMPPS Elite2 API',
-    healthcheck: () => {
-      return _checkApiDependency(NOMIS_ELITE2_API.healthcheck_url)
     },
   },
   {
